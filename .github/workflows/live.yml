@@ -1,0 +1,28 @@
+name: Cours et actualités
+on:
+  schedule:
+    - cron: '*/15 8-16 * * 1-5'   # pendant la séance BRVM (heure GMT = Abidjan / Ouagadougou)
+    - cron: '7 0-7,17-23 * * *'   # actualités, une fois par heure le reste du temps
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: live
+  cancel-in-progress: false
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Relever cours et actualités
+        run: python3 scripts/live.py
+      - name: Publier
+        run: |
+          git config user.name "brvm-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add live.json news.json
+          if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
+          git commit -q -m "Cours et actualités $(date -u +%Y-%m-%d\ %H:%M)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 7; done
+          exit 1
