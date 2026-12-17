@@ -1,7 +1,7 @@
 name: Cours et actualités
 on:
   schedule:
-    - cron: '*/15 8-16 * * 1-5'   # pendant la séance BRVM (heure GMT = Abidjan / Ouagadougou)
+    - cron: '2 8-16 * * 1-5'      # séance BRVM (GMT) : chaque passage fait 4 relevés espacés de 15 min
     - cron: '7 0-7,17-23 * * *'   # actualités, une fois par heure le reste du temps
   workflow_dispatch:
 permissions:
@@ -12,17 +12,22 @@ concurrency:
 jobs:
   live:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
-      - name: Relever cours et actualités
-        run: python3 scripts/live.py
-      - name: Publier
+      - name: Relever et publier (toutes les 15 min pendant la séance)
         run: |
           git config user.name "brvm-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add live.json news.json
-          if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
-          git commit -q -m "Cours et actualités $(date -u +%Y-%m-%d\ %H:%M)"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 7; done
-          exit 1
+          H=$(date -u +%H); D=$(date -u +%u); N=1
+          if [ "$D" -le 5 ] && [ "$H" -ge 8 ] && [ "$H" -le 16 ]; then N=4; fi
+          for k in $(seq 1 $N); do
+            python3 scripts/live.py || true
+            git add live.json news.json
+            if ! git diff --cached --quiet; then
+              git commit -q -m "Cours et actualités $(date -u +%Y-%m-%d\ %H:%M)"
+              for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done
+            fi
+            [ "$k" -lt "$N" ] && sleep 840
+          done
+          exit 0
