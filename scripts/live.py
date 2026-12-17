@@ -92,6 +92,7 @@ def gnews(q, must=None, n=8):
         src = (it.findtext('source') or '').strip()
         if src and ti.endswith(' - ' + src): ti = ti[:-len(src) - 3].strip()
         if must and not re.search(must, ti, re.I): continue
+        if re.search(r'[—–-]\s*BRVM\s*$|^Tous les articles|\(\s*[A-Z]{3,6}\s*\)\s*[—–-]', ti): continue  # fiches valeur, pages de tags
         try:
             dt = email.utils.parsedate_to_datetime(it.findtext('pubDate')).astimezone(timezone.utc)
         except Exception:
