@@ -1,5 +1,6 @@
 """Cours en séance (brvm.org) et actualités (Google Actualités, brvm.org) pour l'app BRVM.
-Écrit live.json et news.json à la racine du dépôt. Lancé toutes les 15 min par GitHub Actions.
+Écrit live.json, intraday.json (relevés des 5 dernières séances), news.json et docs.json (publications
+officielles brvm.org, une fois toutes les 6 h) à la racine du dépôt. Lancé toutes les 10 min par GitHub Actions.
 Bibliothèque standard uniquement."""
 import json, re, html, os, sys, time, urllib.request, urllib.parse, email.utils
 import xml.etree.ElementTree as ET
@@ -107,7 +108,7 @@ def gnews(q, must=None, n=8):
     return res[:n]
 
 def news(old):
-    full = NOW.minute < 15 or not old.get('s')  # titres : chaque heure ; marché : à chaque passage
+    full = NOW.minute < 10 or not old.get('s')  # titres : chaque heure ; marché : à chaque passage
     out = {'t': NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), 'm': old.get('m', []), 's': old.get('s', {})}
     try:
         out['m'] = gnews('BRVM bourse', r'brvm|bourse|uemoa|march[ée] financier', 12)
@@ -126,6 +127,30 @@ def news(old):
         P('Actus par titre :', ok, 'titres')
     return out
 
+# ---------------- intraday ----------------
+def intraday(L, path, keep=5):
+    """Ajoute le relevé courant à l'historique intraday : {t, d:[séances], q:{TICKER:[[horodatage, cours, volume cumulé], ...]}}."""
+    I = json.load(open(path)) if os.path.exists(path) else {'d': [], 'q': {}}
+    d, hm = L['d'], L['h']
+    if datetime.fromisoformat(d).weekday() > 4: return False
+    ts = int(datetime.fromisoformat(f'{d}T{hm}:00+00:00').timestamp())
+    if d not in I['d']: I['d'] = sorted(set(I['d'] + [d]))[-keep:]
+    lo = int(datetime.fromisoformat(I['d'][0] + 'T00:00:00+00:00').timestamp())
+    add = 0
+    for t, row in L['q'].items():
+        c, vol = row[0], row[2]
+        A = [x for x in I['q'].get(t, []) if x[0] >= lo]
+        if A and A[-1][0] >= ts: I['q'][t] = A; continue
+        same = A and datetime.fromtimestamp(A[-1][0], timezone.utc).date().isoformat() == d
+        # séance fermée : on n'ajoute que si le cours de clôture diffère du dernier relevé
+        if L.get('st') != 'ouverte' and same and A[-1][1] == c: I['q'][t] = A; continue
+        if L.get('st') != 'ouverte' and not same and not (6 <= int(hm[:2]) <= 18): I['q'][t] = A; continue
+        A.append([ts, c, vol]); I['q'][t] = A; add += 1
+    I['t'] = NOW.strftime('%Y-%m-%dT%H:%M:%SZ')
+    json.dump(I, open(path, 'w'), separators=(',', ':'))
+    P('Intraday :', add, 'relevés ajoutés à', hm, '·', len(I['d']), 'séances gardées')
+    return True
+
 def main():
     lp, np_ = os.path.join(ROOT, 'live.json'), os.path.join(ROOT, 'news.json')
     only = sys.argv[1] if len(sys.argv) > 1 else 'all'
@@ -133,10 +158,18 @@ def main():
         try:
             L = quotes(); json.dump(L, open(lp, 'w'), ensure_ascii=False, separators=(',', ':'))
             P('Cours :', L['d'], L['h'], 'séance', L['st'] or '?', len(L['q']), 'lignes')
+            intraday(L, os.path.join(ROOT, 'intraday.json'))
         except Exception as ex:
             P('Cours : échec', repr(ex)[:150])
     if only in ('all', 'news'):
         old = json.load(open(np_)) if os.path.exists(np_) else {}
         json.dump(news(old), open(np_, 'w'), ensure_ascii=False, separators=(',', ':'))
+    dp = os.path.join(ROOT, 'docs.json')
+    if only in ('all', 'docs') and (not os.path.exists(dp) or time.time() - os.path.getmtime(dp) > 6 * 3600 or only == 'docs'):
+        try:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import docs
+            docs.OUT = dp; docs.main()
+        except Exception as ex:
+            P('Publications : échec', repr(ex)[:150])
 
 main()
