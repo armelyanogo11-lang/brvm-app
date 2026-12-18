@@ -21,7 +21,8 @@ a{color:inherit}
 .u{color:var(--up)}.n{color:var(--dn)}.z{color:var(--mut)}
 .card{background:var(--card);border-radius:18px;border:1px solid var(--ln)}
 .top{display:flex;align-items:center;gap:8px;padding:8px 12px;position:sticky;top:0;z-index:20;background:var(--bg)}
-.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;margin-right:6px;white-space:nowrap}.logo i{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--ac);color:#fff;font-size:14px;font-style:normal}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;margin-right:6px;white-space:nowrap}.logo i .lgo{border:0;border-radius:9px;width:100%!important;height:100%!important}.logo i.tk{background:#fff;border:1px solid var(--ln);overflow:hidden;padding:0}.logo i.tk2{font-size:10px;letter-spacing:.02em}
+.logo i{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--ac);color:#fff;font-size:14px;font-style:normal}
 .sym{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--ln);font-weight:700;white-space:nowrap}
 .d{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:9px;font-weight:700;color:#fff;flex:none}
 .seg{display:flex;border:1px solid var(--ln);border-radius:12px;padding:3px;gap:2px}.seg button{height:34px;padding:0 10px;border-radius:9px;font-size:13px;font-weight:600;color:var(--mut);display:flex;align-items:center;gap:6px;white-space:nowrap}
@@ -194,7 +195,7 @@ table.sct{width:100%;border-collapse:collapse;font-size:13px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header class="top">
-<div class="logo"><i>B</i><span class="hs">Bourse UEMOA</span></div>
+<div class="logo"><i id="lgi">B</i><span class="hs">Bourse UEMOA</span></div>
 <div class="seg vw" role="group" aria-label="Vue" id="vw"></div>
 <button class="back" id="bk">← Liste</button>
 <div class="sym" id="sym"></div>
@@ -213,7 +214,7 @@ table.sct{width:100%;border-collapse:collapse;font-size:13px}
 <div class="lg2" id="lg2"></div>
 <div class="warn" id="warn"></div>
 <div class="hint" id="hint"></div>
-<div class="chw"><div class="load" id="loading">Chargement de l’historique…</div><div id="main"></div><div id="rsi"></div><div id="macd"></div></div>
+<div class="chw"><div class="load on" id="loading">Chargement de l’historique…<noscript> JavaScript est désactivé : les graphiques ne peuvent pas s’afficher.</noscript></div><div id="main"></div><div id="rsi"></div><div id="macd"></div></div>
 <div class="per" role="group" aria-label="Période" id="per"></div>
 <div class="disc" data-disc="g"></div>
 </section>
@@ -225,7 +226,7 @@ table.sct{width:100%;border-collapse:collapse;font-size:13px}
 <div class="btns"><button class="btn" id="load">Charger</button><button class="btn alt" id="clear">Revenir aux cours BRVM</button></div>
 </details>
 <details class="card box"><summary>À propos des données et données manquantes</summary>
-<p>Cours quotidiens (ouverture, plus haut, plus bas, clôture, volume) de janvier 2016 au <span class="lastd"></span>, récupérés sur Sikafinance, qui reprend les cotations officielles de la BRVM. Les cours ne sont pas corrigés des dividendes. Les indicateurs (MM, RSI) et les performances sont calculés dans l’app. À la BRVM, beaucoup de titres s’échangent peu : le premier cours du jour est souvent loin de la clôture de la veille, et le plus haut ou le plus bas se confond souvent avec l’ouverture ou la clôture. Les bougies brutes montrent alors des trous et peu de mèches. Le mode « Continues », activé par défaut, fait partir chaque bougie de la clôture de la veille pour un tracé sans trou ; désactivez-le pour voir les ouvertures réelles. Les valeurs O H B C affichées en haut du graphique restent toujours les vraies. Secteurs selon la classification BRVM. Les cours et les actualités sont mis à jour automatiquement chaque soir de séance. Les actualités sont les titres publiés par Sikafinance, relevés le <span class="newsd"></span>. Si Sikafinance est indisponible, la séance du jour est reprise du site officiel brvm.org, qui ne publie pas le plus haut ni le plus bas : la bougie de ce jour va alors de l’ouverture à la clôture.</p>
+<p>Cours quotidiens (ouverture, plus haut, plus bas, clôture, volume) de janvier 2016 au <span class="lastd">17 décembre 2026</span>, récupérés sur Sikafinance, qui reprend les cotations officielles de la BRVM. Les cours ne sont pas corrigés des dividendes. Les indicateurs (MM, RSI) et les performances sont calculés dans l’app. À la BRVM, beaucoup de titres s’échangent peu : le premier cours du jour est souvent loin de la clôture de la veille, et le plus haut ou le plus bas se confond souvent avec l’ouverture ou la clôture. Les bougies brutes montrent alors des trous et peu de mèches. Le mode « Continues », activé par défaut, fait partir chaque bougie de la clôture de la veille pour un tracé sans trou ; désactivez-le pour voir les ouvertures réelles. Les valeurs O H B C affichées en haut du graphique restent toujours les vraies. Secteurs selon la classification BRVM. Les cours et les actualités sont mis à jour automatiquement chaque soir de séance. Les actualités sont les titres publiés par Sikafinance, relevés le <span class="newsd">18 décembre 2026</span>. Si Sikafinance est indisponible, la séance du jour est reprise du site officiel brvm.org, qui ne publie pas le plus haut ni le plus bas : la bougie de ce jour va alors de l’ouverture à la clôture.</p>
 <ul id="gaps"></ul>
 </details>
 <details class="card box" id="diag"><summary>Diagnostic de l’app</summary>
@@ -234,12 +235,12 @@ table.sct{width:100%;border-collapse:collapse;font-size:13px}
 <div class="errl" id="errl"></div>
 <div class="btns" style="margin-top:10px"><button class="btn alt" id="errc">Copier le journal</button><button class="btn alt" id="errx">Effacer</button><button class="btn alt" id="cachx">Vider le cache local</button></div>
 </details>
-<div class="foot">Cours réels BRVM (Sikafinance, brvm.org) · séance du <span class="lastd"></span> · ceci n’est pas un conseil en investissement</div>
+<div class="foot">Cours réels BRVM (Sikafinance, brvm.org) · séance du <span class="lastd">17 décembre 2026</span> · ceci n’est pas un conseil en investissement</div>
 </main>
 <aside class="right">
 <div class="card wl"><div class="wlh"><h2>Liste de suivi</h2><input id="q" type="search" placeholder="Rechercher" aria-label="Rechercher une valeur" autocomplete="off"></div>
 <div class="cols"><span>Valeur</span><span>Dernier</span><span>Var.</span><span>Var. %</span></div><div class="wlb" id="list"></div>
-<div class="wlf">Clôture du <span class="lastd"></span>, en FCFA</div><div class="disc" data-disc="m"></div></div>
+<div class="wlf">Clôture du <span class="lastd">17 décembre 2026</span>, en FCFA</div><div class="disc" data-disc="m"></div></div>
 <div class="card sm" id="sm"></div>
 </aside>
 </div>
@@ -276,7 +277,7 @@ table.sct{width:100%;border-collapse:collapse;font-size:13px}
 </section>
 <section class="view" id="alr" aria-label="Alertes">
 <div class="agrid">
-<div class="card box"><h2>Créer une alerte <span>sur les cours brvm.org</span></h2>
+<div class="card box"><h2>Créer une alerte <span id="asrc"></span></h2>
 <div class="flt" style="margin-top:0">
 <label>Valeur<select id="aval"></select></label>
 <label>Condition<select id="atyp"><option value="up">Seuil haut (cours ≥)</option><option value="dn">Seuil bas (cours ≤)</option><option value="gx">Croisement haussier MM20 / MM50</option><option value="dx">Croisement baissier MM20 / MM50</option><option value="ob">RSI au-dessus de 70 (surachat)</option><option value="os">RSI sous 30 (survente)</option></select></label>
@@ -333,8 +334,11 @@ let draws=store.get('brvm.draw',{});
 let cur=store.get('brvm.cur','CBIBF');if(!BY[cur])cur='CBIBF';
 let tf=store.get('brvm.tf','d'),dbars=[];if(!['i','d','w','m'].includes(tf))tf='d';
 let cont=store.get('brvm.cont',true),typ='c',sh=Object.assign({m20:true,m50:false,e20:false,bb:false,rs:false,mc:false,vo:true},store.get('brvm.ind',{})),per=store.get('brvm.per','6M'),closed=store.get('brvm.closed',{}),tool='x',magnet=false,pend=null,bars=[];
-for(const e of document.querySelectorAll('.lastd'))e.textContent=dfr(LAST,{day:'numeric',month:'long',year:'numeric'});
-for(const e of document.querySelectorAll('.newsd'))e.textContent=dfr(NEWSD,{day:'numeric',month:'long',year:'numeric'});
+const okd=d=>/^\d{4}-\d{2}-\d{2}/.test(d||'');
+const dfl=d=>okd(d)?dfr(d.slice(0,10),{day:'numeric',month:'long',year:'numeric'}):'date indisponible';
+if(!okd(LAST))log('données','Date de séance absente de la page (LAST)');if(!okd(NEWSD))log('données','Date des actualités absente de la page (NEWSD)');
+for(const e of document.querySelectorAll('.lastd'))e.textContent=dfl(LAST);
+for(const e of document.querySelectorAll('.newsd'))e.textContent=dfl(NEWSD);
 const DISC='Information et analyse uniquement, hors conseil en investissement. Cours différés, indicateurs calculés automatiquement : vérifiez auprès de votre SGI avant toute décision.';
 const DISX={s:' Un filtre ou un classement n’est pas une recommandation.',a:' Une alerte est un signal technique automatique, pas une recommandation d’achat ou de vente.',c:' Les performances passées ne préjugent pas des performances futures.'};
 for(const e of document.querySelectorAll('[data-disc]'))e.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>'+DISC+(DISX[e.dataset.disc]||'')+'</span>';
@@ -486,7 +490,9 @@ const tag=t=>/dividende|coupon/i.test(t)?'Dividende':/résultat|bénéfice|chiff
 const newsOf=t=>isI(t)?MNEWS:(NEWS[t]||[]);
 const nlink=u=>/^https?:/.test(u)?u:'https://www.sikafinance.com'+u;
 function spark(t,w=160,h=34){const a=(SUM[t]||{}).s||[];if(a.length<2)return '';const mn=Math.min(...a),mx=Math.max(...a),k=a.length-1;const d=a.map((v,i)=>(i?'L':'M')+(i/k*w).toFixed(1)+' '+(3+(1-(v-mn)/((mx-mn)||1))*(h-6)).toFixed(1)).join('');return `<svg width="100%" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`}
-function side(){const s=BY[cur],I=isI(cur),n=dbars.length,dv=s.c-s.p,isF=fav.includes(cur);
+function hlogo(){const e=$('lgi');if(!e)return;const s=BY[cur];e.className='';e.style.background='';if(view!=='g'||!s){e.textContent='B';e.title='';return}
+ e.title=s.n;if(LOGO.has(s.t)){e.className='tk';e.innerHTML=logo(s.t,32,32)}else{e.className='tk2';e.style.background=SC[s.sec];e.textContent=isI(s.t)?'IX':s.t.slice(0,3)}}
+function side(){const s=BY[cur],I=isI(cur),n=dbars.length,dv=s.c-s.p,isF=fav.includes(cur);hlogo();
  $('sym').innerHTML=badge(s,24)+esc(I?s.n.replace('Indice ',''):s.t);$('pt').textContent=s.t;
  const yr=n?dbars.filter(b=>b.time>back(dbars[n-1].time,'y',1)):[];const hi=yr.length?Math.max(...yr.map(b=>b.high)):null,lo=yr.length?Math.min(...yr.map(b=>b.low)):null;
  const v30=dbars.slice(-30),avg=v30.length?v30.reduce((a,b)=>a+b.volume,0)/v30.length:0,ytd=perfs(dbars)[5][1];
@@ -544,7 +550,7 @@ $('vw').innerHTML=VIEWS.map(([k,l,,p])=>`<button data-v="${k}" aria-pressed="${k
 $('tb').innerHTML=VIEWS.map(([k,,l,p])=>`<button data-v="${k}" aria-pressed="${k===view}">${vic(p)}${l}</button>`).join('');
 function setView(v,hash=true){view=v;document.body.classList.toggle('v-scr',v==='scr');document.body.classList.toggle('v-cmp',v==='cmp');document.body.classList.toggle('v-al',v==='al');fs(false);
  for(const b of document.querySelectorAll('[data-v]'))b.setAttribute('aria-pressed',b.dataset.v===v);
- if(hash)syncHash();
+ if(hash)syncHash();hlogo();
  if(v==='scr')scr();if(v==='cmp')cmp();if(v==='al')alr()}
 
 const PKL={'1S':'1 sem.','1M':'1 mois','3M':'3 mois','6M':'6 mois','YTD':'depuis janv.','1A':'1 an','3A':'3 ans','5A':'5 ans'};
@@ -644,7 +650,8 @@ function aopts(){const o=t=>`<option value="${esc(t.t)}">${esc(isI(t.t)?nmOf(t.t
 function ahint(){const t=$('aval').value,k=$('atyp').value,s=BY[t];if(!s)return;$('aseuil').placeholder=fp(t,k==='dn'?s.c*0.95:s.c*1.05);const px=k==='up'||k==='dn';$('asl').style.display=px?'':'none';
  $('asl').firstChild.textContent=`Seuil (${isI(t)?'points':'FCFA'})`;
  $('ahint').textContent=px?`Dernier cours de ${nmOf(t)} : ${fp(t,s.c)}${unit(t)}. L’alerte se déclenche une fois, quand le cours ${k==='up'?'monte jusqu’au':'descend jusqu’au'} seuil, puis se met en pause.`:`Calculé sur les cours journaliers (avec la séance en cours). L’alerte se déclenche à chaque nouveau signal, au plus une fois par séance.`}
-function alr(){if(!$('aval').options.length)$('aval').innerHTML=aopts();if(aT&&BY[aT]){$('aval').value=aT;const s=BY[aT];$('aseuil').value='';aT=null;ahint();$('aseuil').placeholder=fp(s.t,s.c)}else ahint();
+function srcTxt(){return LIVE?`cours brvm.org du ${dfr(LIVE.d)} à ${LIVE.h} (différé)`:`clôture du ${dfl(LAST)} · mise à jour chaque soir`}
+function alr(){$('asrc').textContent=srcTxt();if(!$('aval').options.length)$('aval').innerHTML=aopts();if(aT&&BY[aT]){$('aval').value=aT;const s=BY[aT];$('aseuil').value='';aT=null;ahint();$('aseuil').placeholder=fp(s.t,s.c)}else ahint();
  const act=ALR.filter(a=>a.on).length;$('acnt').textContent=ALR.length?`${act} active${act>1?'s':''} sur ${ALR.length}`:'';
  $('alist').innerHTML=ALR.length?ALR.map((a,i)=>{const s=BY[a.t];return `<div class="al">${s?badge(s,26):''}<div class="tx"><b>${esc(nmOf(a.t))} · ${esc(adesc(a))}</b><small>${a.on?'<span class="pill on">Active</span>':a.f?'<span class="pill fx">Déclenchée</span>':'<span class="pill">En pause</span>'}${a.f?'Dernier déclenchement le '+esc(new Date(a.f).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):'Créée le '+esc(new Date(a.c).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}))}${s?' · cours '+fp(a.t,s.c):''}</small></div><button class="ab" data-atog="${i}">${a.on?'Pause':'Réactiver'}</button><button class="ab del" data-adel="${i}" aria-label="Supprimer l’alerte">Suppr.</button></div>`}).join(''):'<p class="src" style="margin:0">Aucune alerte. Créez-en une ci-contre, ou touchez la cloche à côté du nom d’une valeur.</p>';
  $('alog').innerHTML=ALOG.length?ALOG.slice(0,15).map(l=>`<div class="al"><div class="tx"><b>${esc(l.m)}</b><small>${esc(new Date(l.at).toLocaleString('fr-FR',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</small></div><button class="ab" data-t="${esc(l.t)}">Graphique</button></div>`).join('')+'<p class="src"><button class="ab" data-aclr="1" style="height:30px;padding:0 10px;border-radius:9px;border:1px solid var(--ln);font-size:12px">Effacer l’historique</button></p>':'<p class="src" style="margin:0">Aucune alerte déclenchée pour l’instant.</p>';
@@ -655,7 +662,7 @@ function alr(){if(!$('aval').options.length)$('aval').innerHTML=aopts();if(aT&&B
  else if(N==='granted'){st='activées';tx='Les notifications sont activées sur cet appareil. <button class="ab" id="atest" style="height:34px;padding:0 10px;border-radius:9px;border:1px solid var(--ln);font-size:12px;font-weight:600;margin-left:6px">Envoyer un test</button>'}
  else if(N==='denied'){st='refusées';tx='Les notifications ont été refusées pour ce site. Réactivez-les dans les réglages du téléphone (Réglages › Notifications › BRVM) ou du navigateur.'}
  else{st='désactivées';tx='<button class="btn" id="anok">Activer les notifications</button>'}
- $('anst').textContent=st;$('anot').innerHTML=`<p style="margin:0 0 10px;font-size:14px;line-height:1.45">${tx}</p><p class="src">Les alertes sont vérifiées à l’ouverture de l’app puis toutes les 5 minutes tant qu’elle est ouverte, sur les cours brvm.org relevés toutes les 10 à 15 minutes en séance (cours différés). Sans serveur de notifications, rien n’est vérifié quand l’app est complètement fermée : à la réouverture, les signaux manqués sont rattrapés.</p>`}
+ $('anst').textContent=st;$('anot').innerHTML=`<p style="margin:0 0 10px;font-size:14px;line-height:1.45">${tx}</p><p class="src">Les alertes sont vérifiées à l’ouverture de l’app puis toutes les 5 minutes tant qu’elle est ouverte, ${LIVE?'sur les cours brvm.org relevés pendant la séance (différés de 10 à 15 minutes)':'sur la dernière clôture enregistrée ('+esc(dfl(LAST))+'), mise à jour chaque soir de séance'}. Sans serveur de notifications, rien n’est vérifié quand l’app est complètement fermée : à la réouverture, les signaux manqués sont rattrapés.</p>`}
 document.addEventListener('change',e=>{if(e.target.id==='aval'||e.target.id==='atyp'){$('aerr').textContent='';ahint();const s=BY[$('aval').value];if(s)$('aseuil').placeholder=fp(s.t,s.c)}});
 document.addEventListener('click',async e=>{const T=e.target;
  if(T.id==='aadd'){const t=$('aval').value,k=$('atyp').value,s=BY[t];if(!s)return;const a={t,k,on:true,c:new Date().toISOString()};
@@ -678,7 +685,7 @@ function indm(){$('indn').textContent=INDS.filter(([k])=>sh[k]).length;$('indm')
 function pers(){
  $('per').innerHTML=(tf==='i'?`<span class="pnote">${INTRA&&INTRA.d&&INTRA.d.length?'Séances du '+INTRA.d.map(d=>dfr(d,{day:'numeric',month:'short'})).join(', '):'Relevés de séance'} · brvm.org, toutes les 10 à 15 min</span>`:PERS.map(([l])=>`<button aria-pressed="${l===per}" data-p="${l}">${l}</button>`).join(''))+`<button class="fsb" data-tool="F" aria-label="Plein écran"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Plein écran</button>`}
 let seq=0;
-async function draw(){const my=++seq,own=custom[cur];$('warn').textContent=NOTE[cur]?'Données : '+NOTE[cur]:'';bars=[];dbars=[];side();list();
+async function draw(){const my=++seq,own=custom[cur];clearTimeout(draw.w);draw.w=setTimeout(()=>{if(my===seq&&!dbars.length&&$('loading').classList.contains('on')){log('données','Chargement de l’historique '+cur+' bloqué plus de 10 s');$('loading').textContent='Le chargement de l’historique prend plus de temps que prévu. Vérifiez votre connexion ou rechargez la page.'}},10000);$('warn').textContent=NOTE[cur]?'Données : '+NOTE[cur]:'';bars=[];dbars=[];side();list();
  if(own&&own.length)dbars=own;else{if(!cache[cur])$('loading').classList.add('on');$('loading').textContent='Chargement de l’historique…';
   try{dbars=await getBars(cur)}catch(e){if(my!==seq)return;dbars=[];$('loading').classList.add('on');$('loading').textContent=navigator.onLine?'Impossible de charger l’historique de ce titre. Vérifiez votre connexion puis réessayez.':'Hors ligne : l’historique de ce titre n’a pas encore été enregistré sur cet appareil. Il le sera dès sa prochaine ouverture avec une connexion.';side();below();return}
   if(my!==seq)return}
