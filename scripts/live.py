@@ -55,6 +55,20 @@ def quotes():
             q['BRVM30' if c[0] == 'BRVM-30' else 'BRVMC'] = [cl, round((cl / pv - 1) * 100, 2), 0, pv]
     return {'t': NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), 'd': d, 'h': hm, 'st': st, 'src': 'brvm.org', 'q': q}
 
+def repetee(L):
+    """Jour férié : brvm.org réaffiche la séance précédente avec la date du jour.
+    Si toutes les actions échangées ont la même ouverture, clôture et volume que la dernière ligne
+    de leur historique (data/<T>.json), renvoie la vraie date de cette séance, sinon None."""
+    dates = []
+    for t, (cl, _, vol, o) in L['q'].items():
+        f = os.path.join(ROOT, 'data', t + '.json')
+        if t.startswith('BRVM') or not vol or not os.path.exists(f): continue
+        r = json.load(open(f))[-1]
+        if r[0] >= L['d']: continue
+        if [o, cl, vol] != [r[1], r[4], r[5]]: return None
+        dates.append(r[0])
+    return max(dates) if len(dates) >= 10 else None
+
 # ---------------- actualités ----------------
 Q = {
  'ABJC': ('"Servair Abidjan"', r'servair'), 'BBGC': ('"Bridge Bank"', r'bridge bank'),
@@ -131,7 +145,10 @@ def main():
     only = sys.argv[1] if len(sys.argv) > 1 else 'all'
     if only in ('all', 'quotes'):
         try:
-            L = quotes(); json.dump(L, open(lp, 'w'), ensure_ascii=False, separators=(',', ':'))
+            L = quotes(); vraie = repetee(L)
+            if vraie:
+                P('Cours du', L['d'], 'identiques à la séance du', vraie, ': date corrigée'); L['d'], L['st'] = vraie, 'fermée'
+            json.dump(L, open(lp, 'w'), ensure_ascii=False, separators=(',', ':'))
             P('Cours :', L['d'], L['h'], 'séance', L['st'] or '?', len(L['q']), 'lignes')
         except Exception as ex:
             P('Cours : échec', repr(ex)[:150])
